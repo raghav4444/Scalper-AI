@@ -1,0 +1,146 @@
+import React, { useEffect, useState } from "react";
+import DarkVeil from "./DarkVeil";
+import { tradingViewService } from "../services/tradingViewService";
+
+const phrases = [
+  "AI-Powered Insights",
+  "Real-Time Signals",
+  "Portfolio Analytics",
+  "Pro Trading Tools",
+];
+
+interface TickerItem {
+  symbol: string;
+  price: string;
+  change: string;
+}
+
+export const Hero: React.FC<{ setActiveTab: (tab: string) => void }> = ({
+  setActiveTab,
+}) => {
+  // Typewriter effect
+  const [phraseIdx, setPhraseIdx] = useState(0);
+  const [displayed, setDisplayed] = useState("");
+  const [typing, setTyping] = useState(true);
+  useEffect(() => {
+    let timeout: ReturnType<typeof setTimeout>;
+    if (typing) {
+      if (displayed.length < phrases[phraseIdx].length) {
+        timeout = setTimeout(() => {
+          setDisplayed(phrases[phraseIdx].slice(0, displayed.length + 1));
+        }, 60);
+      } else {
+        timeout = setTimeout(() => setTyping(false), 1200);
+      }
+    } else {
+      timeout = setTimeout(() => {
+        setDisplayed("");
+        setTyping(true);
+        setPhraseIdx((i) => (i + 1) % phrases.length);
+      }, 800);
+    }
+    return () => clearTimeout(timeout);
+  }, [displayed, typing, phraseIdx]);
+
+  // Real-time ticker data
+  const [tickerData, setTickerData] = useState<TickerItem[]>([]);
+  useEffect(() => {
+    const updateTicker = () => {
+      const all = tradingViewService.getAllMarketData();
+      const symbols = ["BTCUSDT", "ETHUSDT", "AAPL", "TSLA", "EURUSD"];
+      setTickerData(
+        all
+          .filter((d) => symbols.includes(d.symbol))
+          .map((d) => ({
+            symbol: d.symbol,
+            price: d.price.toLocaleString(),
+            change:
+              (d.changePercent > 0 ? "+" : "") +
+              d.changePercent.toFixed(2) +
+              "%",
+          }))
+      );
+    };
+    updateTicker();
+    const interval = setInterval(updateTicker, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Ticker animation
+  const [tickerOffset, setTickerOffset] = useState(0);
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTickerOffset((o) => (o + 1) % (tickerData.length * 200));
+    }, 30);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <section className="relative min-h-screen flex items-center justify-center text-center bg-gradient-to-b from-blue-900/60 to-gray-950 overflow-hidden px-2 sm:px-4 md:px-8">
+      {/* DarkVeil 3D animated background */}
+      <div className="absolute inset-0 w-full h-full z-0 pointer-events-none">
+        <DarkVeil
+          hueShift={0}
+          noiseIntensity={0.08}
+          scanlineIntensity={0.12}
+          speed={0.7}
+          scanlineFrequency={2.5}
+          warpAmount={0.08}
+          resolutionScale={1}
+        />
+      </div>
+      {/* Animated background shapes */}
+      <div className="absolute -top-32 -left-32 w-72 h-72 sm:w-96 sm:h-96 bg-blue-800/20 rounded-full blur-3xl animate-pulse z-0" />
+      <div className="absolute top-0 right-0 w-40 h-40 sm:w-72 sm:h-72 bg-blue-500/10 rounded-full blur-2xl animate-pulse z-0" />
+      <div className="relative z-10 w-full max-w-3xl mx-auto flex flex-col items-center">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 leading-tight">
+          Welcome to Your <span className="text-blue-400">Pro Trading</span>{" "}
+          Dashboard
+        </h1>
+        <div className="h-10 flex items-center justify-center mb-4 w-full">
+          <span className="text-lg sm:text-xl md:text-2xl font-mono text-blue-300 bg-blue-900/40 px-3 sm:px-4 py-1 rounded shadow-lg animate-fade-in">
+            {displayed}
+            <span className="text-blue-400 animate-pulse">|</span>
+          </span>
+        </div>
+        {/* Live Ticker */}
+        <div className="relative w-full max-w-2xl mx-auto overflow-hidden h-10 mb-8">
+          <div
+            className="absolute flex gap-4 sm:gap-8 whitespace-nowrap will-change-transform"
+            style={{
+              left: `-${tickerOffset}px`,
+              transition: "left 0.1s linear",
+            }}
+          >
+            {tickerData.concat(tickerData).map((t, i) => (
+              <div
+                key={i}
+                className="flex items-center gap-1 sm:gap-2 px-2 sm:px-4 py-1 rounded bg-gray-900/80 border border-blue-500/10 shadow text-xs sm:text-sm font-mono"
+              >
+                <span className="text-blue-400 font-bold">{t.symbol}</span>
+                <span className="text-white">{t.price}</span>
+                <span
+                  className={
+                    t.change.startsWith("+") ? "text-green-400" : "text-red-400"
+                  }
+                >
+                  {t.change}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <p className="text-base sm:text-lg text-gray-300 max-w-xl mx-auto mb-8 px-2">
+          All your trading tools, insights, and analytics in one beautiful,
+          powerful dashboard.
+        </p>
+        <button
+          className="px-6 sm:px-8 py-2 sm:py-3 bg-gradient-to-r from-blue-600 to-blue-400 hover:from-blue-700 hover:to-blue-500 rounded-full font-semibold text-white text-base sm:text-lg shadow-xl transition-all duration-200 animate-glow hover:scale-105"
+          onClick={() => setActiveTab("signals")}
+        >
+          Get Started
+        </button>
+      </div>
+    </section>
+  );
+};
