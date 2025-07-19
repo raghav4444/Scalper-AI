@@ -8,7 +8,6 @@ import {
   X,
   Briefcase,
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
 
 interface NavbarProps {
   activeTab: string;
@@ -17,7 +16,6 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const navigate = useNavigate();
 
   const navItems = [
     { id: "dashboard", label: "Dashboard", icon: BarChart3 },
@@ -32,7 +30,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
   };
 
   return (
-    <nav className="bg-gray-900 border-b border-blue-500/20 sticky top-0 z-40">
+    <nav className="navbar-glass sticky top-0 z-40 transition-all duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
@@ -86,7 +84,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
 
         {/* Mobile Navigation Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden border-t border-gray-700 bg-gray-900">
+          <div className="md:hidden mobile-menu-glass">
             <div className="px-2 pt-2 pb-3 space-y-1">
               {navItems.map((item) => {
                 const Icon = item.icon;
@@ -107,12 +105,12 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
               })}
 
               {/* Mobile User Info */}
-              <div className="flex items-center space-x-3 px-3 py-3 border-t border-gray-700 mt-3">
+              <div className="flex items-center space-x-3 px-3 py-3 border-t border-white/10 mt-3">
                 <User size={20} className="text-gray-400" />
                 <span className="text-sm text-gray-300">John Doe</span>
               </div>
             </div>
-            <div className="pt-4 border-t border-gray-700">
+            <div className="pt-4 border-t border-white/10">
               {/* Assuming user and signOut are defined elsewhere or will be added */}
               {/* For now, keeping the structure as is, but this will cause a linter error */}
               {/* <div className="space-y-2">

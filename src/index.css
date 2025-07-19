@@ -13,6 +13,26 @@ body {
   color: #ffffff;
 }
 
+/* Ensure dark theme on all devices */
+html {
+  background-color: #000000;
+}
+
+#root {
+  background-color: #000000;
+  min-height: 100vh;
+}
+
+/* Mobile-specific dark theme enforcement */
+@media (max-width: 1024px) {
+  html,
+  body,
+  #root {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+  }
+}
+
 /* Glow Effects */
 .glow-blue {
   box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
@@ -41,6 +61,25 @@ body {
 .glow-card:hover {
   box-shadow: 0 0 25px rgba(0, 212, 255, 0.15);
   transform: translateY(-2px);
+}
+
+/* Glass morphism navbar */
+.navbar-glass {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.mobile-menu-glass {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
 }
 
 /* Custom scrollbar */
@@ -120,6 +159,16 @@ td {
 @media (max-width: 768px) {
   body {
     font-size: 14px;
+    background-color: #000000 !important;
+    color: #ffffff !important;
+  }
+
+  html {
+    background-color: #000000 !important;
+  }
+
+  #root {
+    background-color: #000000 !important;
   }
 
   .glow-card {
@@ -158,6 +207,19 @@ td {
 
 @media (max-width: 640px) {
   /* Even smaller screens */
+  body {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+  }
+
+  html {
+    background-color: #000000 !important;
+  }
+
+  #root {
+    background-color: #000000 !important;
+  }
+
   .glow-card {
     padding: 0.75rem;
   }
