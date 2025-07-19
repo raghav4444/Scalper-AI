@@ -10,7 +10,6 @@ import {
   Activity,
   UserCircle,
 } from "lucide-react";
-import Lenis from "@studio-freight/lenis";
 
 const howItWorks = [
   {
@@ -112,22 +111,6 @@ export const Dashboard: React.FC<{ setActiveTab: (tab: string) => void }> = ({
 }) => {
   const [openFaq, setOpenFaq] = React.useState<number | null>(null);
 
-  React.useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.2,
-      gestureOrientation: "vertical",
-      touchMultiplier: 2,
-    });
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
-    return () => {
-      lenis.destroy();
-    };
-  }, []);
-
   return (
     <div className="min-h-screen bg-gradient-to-b from-blue-900/60 to-gray-950 text-white">
       <Hero setActiveTab={setActiveTab} />
@@ -140,20 +123,22 @@ export const Dashboard: React.FC<{ setActiveTab: (tab: string) => void }> = ({
         <p className="text-lg text-gray-400 text-center mb-12">
           Everything you need for data-driven trading success
         </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8 max-w-6xl mx-auto px-4">
           {features.map((feature, i) => (
             <div
               key={feature.title}
-              className="bg-gray-800 rounded-2xl shadow-xl border border-blue-500/20 p-8 flex flex-col items-center transition-transform duration-300 ease-out hover:scale-105 hover:shadow-2xl animate-fade-in"
+              className="bg-gray-800 rounded-2xl shadow-xl border border-blue-500/20 p-4 md:p-8 flex flex-col items-center transition-transform duration-300 ease-out hover:scale-105 hover:shadow-2xl animate-fade-in"
               style={{ animationDelay: `${i * 80}ms`, perspective: "800px" }}
             >
-              <div className="mb-4 transition-colors duration-300 group-hover:text-blue-300">
+              <div className="mb-2 md:mb-4 transition-colors duration-300 group-hover:text-blue-300">
                 {feature.icon}
               </div>
-              <h3 className="text-lg font-semibold mb-2 text-white transition-colors duration-300 group-hover:text-blue-300">
+              <h3 className="text-sm md:text-lg font-semibold mb-1 md:mb-2 text-white transition-colors duration-300 group-hover:text-blue-300 text-center">
                 {feature.title}
               </h3>
-              <p className="text-gray-400 text-center">{feature.desc}</p>
+              <p className="text-gray-400 text-center text-xs md:text-sm">
+                {feature.desc}
+              </p>
             </div>
           ))}
         </div>
@@ -165,25 +150,25 @@ export const Dashboard: React.FC<{ setActiveTab: (tab: string) => void }> = ({
         <p className="text-lg text-gray-400 text-center mb-12">
           Three simple steps to better trades
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-8 px-4">
           {howItWorks.map((step, i) => (
             <div
               key={step.title}
-              className={`relative bg-gradient-to-br from-gray-900 via-gray-950 to-blue-900 rounded-3xl shadow-2xl border-2 p-10 flex flex-col items-center w-full max-w-full mb-8 md:mb-0 animate-fade-in transition-transform duration-300 ease-out hover:scale-105 hover:shadow-2xl ${
+              className={`relative bg-gradient-to-br from-gray-900 via-gray-950 to-blue-900 rounded-2xl md:rounded-3xl shadow-2xl border-2 p-4 md:p-10 flex flex-col items-center w-full max-w-full mb-4 md:mb-0 animate-fade-in transition-transform duration-300 ease-out hover:scale-105 hover:shadow-2xl ${
                 i === 1 ? "border-blue-400 z-10" : "border-blue-500/20"
               }`}
               style={{ animationDelay: `${i * 100}ms` }}
             >
               <div
-                className={`absolute -top-6 left-1/2 -translate-x-1/2 w-32 h-32 rounded-full blur-2xl opacity-30 ${
+                className={`absolute -top-3 md:-top-6 left-1/2 -translate-x-1/2 w-16 h-16 md:w-32 md:h-32 rounded-full blur-2xl opacity-30 ${
                   i === 1 ? "bg-blue-400" : "bg-blue-700"
                 }`}
               ></div>
-              <div className="mb-6 z-10">{step.icon}</div>
-              <h3 className="text-2xl font-bold mb-3 text-white z-10">
+              <div className="mb-3 md:mb-6 z-10">{step.icon}</div>
+              <h3 className="text-lg md:text-2xl font-bold mb-2 md:mb-3 text-white z-10 text-center">
                 {step.title}
               </h3>
-              <p className="text-blue-200 text-center text-base z-10">
+              <p className="text-blue-200 text-center text-xs md:text-base z-10">
                 {step.desc}
               </p>
             </div>
@@ -238,19 +223,23 @@ export const Dashboard: React.FC<{ setActiveTab: (tab: string) => void }> = ({
           actionable insights, and a seamless trading experience. We believe in
           transparency, security, and innovation for all.
         </p>
-        <div className="flex flex-col md:flex-row gap-8 justify-center items-center">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-8 px-4">
           {team.map((member, i) => (
             <div
               key={member.name}
-              className="bg-gray-800 rounded-2xl shadow-xl border border-blue-500/20 p-8 flex flex-col items-center w-full md:w-1/3 transition-transform duration-300 ease-out hover:scale-105 hover:shadow-2xl animate-fade-in"
+              className="bg-gray-800 rounded-2xl shadow-xl border border-blue-500/20 p-4 md:p-8 flex flex-col items-center w-full transition-transform duration-300 ease-out hover:scale-105 hover:shadow-2xl animate-fade-in"
               style={{ animationDelay: `${i * 80}ms`, perspective: "800px" }}
             >
               {member.avatar}
-              <h3 className="text-lg font-semibold mt-3 mb-1 text-white">
+              <h3 className="text-sm md:text-lg font-semibold mt-2 md:mt-3 mb-1 text-white text-center">
                 {member.name}
               </h3>
-              <span className="text-blue-400 text-sm mb-2">{member.role}</span>
-              <p className="text-gray-400 text-center text-sm">{member.bio}</p>
+              <span className="text-blue-400 text-xs md:text-sm mb-1 md:mb-2 text-center">
+                {member.role}
+              </span>
+              <p className="text-gray-400 text-center text-xs md:text-sm">
+                {member.bio}
+              </p>
             </div>
           ))}
         </div>
