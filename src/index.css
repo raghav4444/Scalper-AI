@@ -79,6 +79,23 @@ html {
     animation: none !important;
   }
 
+  /* Mobile-optimized trading background */
+  .trading-grid {
+    background-image: none !important;
+  }
+
+  .trading-charts {
+    display: none !important;
+  }
+
+  .trading-lines {
+    display: none !important;
+  }
+
+  .trading-glow {
+    display: none !important;
+  }
+
   /* Reduce complex gradients on mobile */
   .bg-gradient-to-b {
     background: linear-gradient(

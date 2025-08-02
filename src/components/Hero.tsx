@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import DarkVeil from "./DarkVeil";
 import { tradingViewService } from "../services/tradingViewService";
 
 const phrases = [
@@ -18,6 +17,15 @@ interface TickerItem {
 export const Hero: React.FC<{ setActiveTab: (tab: string) => void }> = ({
   setActiveTab,
 }) => {
+  // Mobile detection for performance optimization
+  const isMobile = React.useMemo(() => {
+    return (
+      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+        navigator.userAgent
+      ) || window.innerWidth <= 768
+    );
+  }, []);
+
   // Typewriter effect
   const [phraseIdx, setPhraseIdx] = useState(0);
   const [displayed, setDisplayed] = useState("");
@@ -88,18 +96,89 @@ export const Hero: React.FC<{ setActiveTab: (tab: string) => void }> = ({
   }, []);
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center text-center bg-gradient-to-b from-blue-900/60 to-gray-950 overflow-hidden px-2 sm:px-4 md:px-8">
-      {/* DarkVeil 3D animated background */}
+    <section
+      className={`relative min-h-screen flex items-center justify-center text-center overflow-hidden px-2 sm:px-4 md:px-8 ${
+        isMobile ? "bg-black" : "bg-gradient-to-b from-blue-900/60 to-gray-950"
+      }`}
+    >
+      {/* Professional Trading Background */}
       <div className="absolute inset-0 w-full h-full z-0 pointer-events-none">
-        <DarkVeil
-          hueShift={0}
-          noiseIntensity={0.08}
-          scanlineIntensity={0.12}
-          speed={0.7}
-          scanlineFrequency={2.5}
-          warpAmount={0.08}
-          resolutionScale={1}
-        />
+        {/* Mobile-optimized static background */}
+        {isMobile && (
+          <div className="absolute inset-0 bg-black">
+            <div
+              className="absolute inset-0 opacity-5"
+              style={{
+                backgroundImage: `
+                  linear-gradient(45deg, rgba(59, 130, 246, 0.1) 25%, transparent 25%),
+                  linear-gradient(-45deg, rgba(59, 130, 246, 0.1) 25%, transparent 25%),
+                  linear-gradient(45deg, transparent 75%, rgba(59, 130, 246, 0.1) 75%),
+                  linear-gradient(-45deg, transparent 75%, rgba(59, 130, 246, 0.1) 75%)
+                `,
+                backgroundSize: "20px 20px",
+                backgroundPosition: "0 0, 0 10px, 10px -10px, -10px 0px",
+              }}
+            ></div>
+          </div>
+        )}
+        {/* Trading Grid Pattern */}
+        <div className="absolute inset-0 opacity-10 trading-grid">
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage: `
+              linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px)
+            `,
+              backgroundSize: "40px 40px",
+            }}
+          ></div>
+        </div>
+
+        {/* Professional Trading Charts Background */}
+        <div className="absolute inset-0 opacity-5 trading-charts">
+          <div className="absolute top-10 left-10 w-32 h-20 border border-blue-500/20 rounded"></div>
+          <div className="absolute top-10 right-10 w-32 h-20 border border-blue-500/20 rounded"></div>
+          <div className="absolute bottom-10 left-10 w-32 h-20 border border-blue-500/20 rounded"></div>
+          <div className="absolute bottom-10 right-10 w-32 h-20 border border-blue-500/20 rounded"></div>
+        </div>
+
+        {/* Animated Trading Lines */}
+        <div className="absolute inset-0 opacity-20 trading-lines">
+          <svg
+            className="w-full h-full"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M0,50 Q25,30 50,50 T100,50"
+              stroke="rgba(59, 130, 246, 0.3)"
+              strokeWidth="0.5"
+              fill="none"
+              className="animate-pulse"
+            />
+            <path
+              d="M0,60 Q25,40 50,60 T100,60"
+              stroke="rgba(59, 130, 246, 0.2)"
+              strokeWidth="0.3"
+              fill="none"
+              className="animate-pulse"
+              style={{ animationDelay: "1s" }}
+            />
+            <path
+              d="M0,40 Q25,60 50,40 T100,40"
+              stroke="rgba(59, 130, 246, 0.2)"
+              strokeWidth="0.3"
+              fill="none"
+              className="animate-pulse"
+              style={{ animationDelay: "2s" }}
+            />
+          </svg>
+        </div>
+
+        {/* Professional Glow Effects */}
+        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl trading-glow"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-blue-600/5 rounded-full blur-3xl trading-glow"></div>
       </div>
       {/* Animated background shapes */}
       <div className="absolute -top-32 -left-32 w-72 h-72 sm:w-96 sm:h-96 bg-blue-800/20 rounded-full blur-3xl animate-pulse z-0" />
