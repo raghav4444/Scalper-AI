@@ -35,32 +35,47 @@ html {
 
 /* Mobile performance optimizations */
 @media (max-width: 768px) {
-  /* Reduce animations on mobile */
+  /* Completely disable animations on mobile for better performance */
   * {
-    animation-duration: 0.3s !important;
-    transition-duration: 0.2s !important;
-  }
-
-  /* Disable hover effects on mobile */
-  .hover\\:scale-105:hover {
+    animation: none !important;
+    transition: none !important;
     transform: none !important;
   }
 
-  .hover\\:shadow-2xl:hover {
+  /* Disable all hover effects on mobile */
+  *:hover {
+    transform: none !important;
     box-shadow: inherit !important;
   }
 
-  /* Reduce blur effects on mobile */
-  .blur-2xl {
-    filter: blur(8px) !important;
+  /* Reduce shadow complexity */
+  .shadow-xl,
+  .shadow-2xl {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
   }
 
+  /* Simplify gradients */
+  .bg-gradient-to-b,
+  .bg-gradient-to-br {
+    background: #000000 !important;
+  }
+
+  /* Disable backdrop filters */
+  .backdrop-blur-md,
+  .backdrop-blur-xl {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Reduce blur effects */
+  .blur-2xl,
   .blur-3xl {
-    filter: blur(12px) !important;
+    filter: none !important;
   }
 
   /* Optimize for mobile rendering */
-  .animate-pulse {
+  .animate-pulse,
+  .animate-fade-in {
     animation: none !important;
   }
 

@@ -111,8 +111,21 @@ export const Dashboard: React.FC<{ setActiveTab: (tab: string) => void }> = ({
 }) => {
   const [openFaq, setOpenFaq] = React.useState<number | null>(null);
 
+  // Mobile detection for performance optimization
+  const isMobile = React.useMemo(() => {
+    return (
+      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+        navigator.userAgent
+      ) || window.innerWidth <= 768
+    );
+  }, []);
+
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-900/60 to-gray-950 text-white">
+    <div
+      className={`min-h-screen text-white ${
+        isMobile ? "bg-black" : "bg-gradient-to-b from-blue-900/60 to-gray-950"
+      }`}
+    >
       <Hero setActiveTab={setActiveTab} />
 
       {/* Powerful Features */}
@@ -127,8 +140,16 @@ export const Dashboard: React.FC<{ setActiveTab: (tab: string) => void }> = ({
           {features.map((feature, i) => (
             <div
               key={feature.title}
-              className="bg-gray-800 rounded-2xl shadow-xl border border-blue-500/20 p-4 md:p-8 flex flex-col items-center transition-transform duration-300 ease-out hover:scale-105 hover:shadow-2xl animate-fade-in"
-              style={{ animationDelay: `${i * 80}ms`, perspective: "800px" }}
+              className={`bg-gray-800 rounded-2xl shadow-xl border border-blue-500/20 p-4 md:p-8 flex flex-col items-center ${
+                isMobile
+                  ? ""
+                  : "transition-transform duration-300 ease-out hover:scale-105 hover:shadow-2xl animate-fade-in"
+              }`}
+              style={
+                isMobile
+                  ? {}
+                  : { animationDelay: `${i * 80}ms`, perspective: "800px" }
+              }
             >
               <div className="mb-2 md:mb-4 transition-colors duration-300 group-hover:text-blue-300">
                 {feature.icon}
@@ -154,16 +175,24 @@ export const Dashboard: React.FC<{ setActiveTab: (tab: string) => void }> = ({
           {howItWorks.map((step, i) => (
             <div
               key={step.title}
-              className={`relative bg-gradient-to-br from-gray-900 via-gray-950 to-blue-900 rounded-2xl md:rounded-3xl shadow-2xl border-2 p-4 md:p-10 flex flex-col items-center w-full max-w-full mb-4 md:mb-0 animate-fade-in transition-transform duration-300 ease-out hover:scale-105 hover:shadow-2xl ${
-                i === 1 ? "border-blue-400 z-10" : "border-blue-500/20"
-              }`}
-              style={{ animationDelay: `${i * 100}ms` }}
+              className={`relative ${
+                isMobile
+                  ? "bg-gray-900"
+                  : "bg-gradient-to-br from-gray-900 via-gray-950 to-blue-900"
+              } rounded-2xl md:rounded-3xl shadow-2xl border-2 p-4 md:p-10 flex flex-col items-center w-full max-w-full mb-4 md:mb-0 ${
+                isMobile
+                  ? ""
+                  : "animate-fade-in transition-transform duration-300 ease-out hover:scale-105 hover:shadow-2xl"
+              } ${i === 1 ? "border-blue-400 z-10" : "border-blue-500/20"}`}
+              style={isMobile ? {} : { animationDelay: `${i * 100}ms` }}
             >
-              <div
-                className={`absolute -top-3 md:-top-6 left-1/2 -translate-x-1/2 w-16 h-16 md:w-32 md:h-32 rounded-full blur-2xl opacity-30 ${
-                  i === 1 ? "bg-blue-400" : "bg-blue-700"
-                }`}
-              ></div>
+              {!isMobile && (
+                <div
+                  className={`absolute -top-3 md:-top-6 left-1/2 -translate-x-1/2 w-16 h-16 md:w-32 md:h-32 rounded-full blur-2xl opacity-30 ${
+                    i === 1 ? "bg-blue-400" : "bg-blue-700"
+                  }`}
+                ></div>
+              )}
               <div className="mb-3 md:mb-6 z-10">{step.icon}</div>
               <h3 className="text-lg md:text-2xl font-bold mb-2 md:mb-3 text-white z-10 text-center">
                 {step.title}
@@ -189,8 +218,10 @@ export const Dashboard: React.FC<{ setActiveTab: (tab: string) => void }> = ({
           {faqs.map((faq, idx) => (
             <div
               key={faq.question}
-              className="bg-gray-900 rounded-xl border border-blue-500/20 shadow-md animate-fade-in"
-              style={{ animationDelay: `${idx * 60}ms` }}
+              className={`bg-gray-900 rounded-xl border border-blue-500/20 shadow-md ${
+                isMobile ? "" : "animate-fade-in"
+              }`}
+              style={isMobile ? {} : { animationDelay: `${idx * 60}ms` }}
             >
               <button
                 className="w-full flex justify-between items-center px-6 py-4 text-left focus:outline-none"
@@ -227,8 +258,16 @@ export const Dashboard: React.FC<{ setActiveTab: (tab: string) => void }> = ({
           {team.map((member, i) => (
             <div
               key={member.name}
-              className="bg-gray-800 rounded-2xl shadow-xl border border-blue-500/20 p-4 md:p-8 flex flex-col items-center w-full transition-transform duration-300 ease-out hover:scale-105 hover:shadow-2xl animate-fade-in"
-              style={{ animationDelay: `${i * 80}ms`, perspective: "800px" }}
+              className={`bg-gray-800 rounded-2xl shadow-xl border border-blue-500/20 p-4 md:p-8 flex flex-col items-center w-full ${
+                isMobile
+                  ? ""
+                  : "transition-transform duration-300 ease-out hover:scale-105 hover:shadow-2xl animate-fade-in"
+              }`}
+              style={
+                isMobile
+                  ? {}
+                  : { animationDelay: `${i * 80}ms`, perspective: "800px" }
+              }
             >
               {member.avatar}
               <h3 className="text-sm md:text-lg font-semibold mt-2 md:mt-3 mb-1 text-white text-center">
