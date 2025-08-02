@@ -42,9 +42,15 @@ export const Hero: React.FC<{ setActiveTab: (tab: string) => void }> = ({
     return () => clearTimeout(timeout);
   }, [displayed, typing, phraseIdx]);
 
-  // Real-time ticker data
+  // Real-time ticker data - reduced frequency on mobile
   const [tickerData, setTickerData] = useState<TickerItem[]>([]);
   useEffect(() => {
+    const isMobileDevice =
+      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+        navigator.userAgent
+      ) || window.innerWidth <= 768;
+    const updateInterval = isMobileDevice ? 10000 : 3000; // 10s on mobile, 3s on desktop
+
     const updateTicker = () => {
       const all = tradingViewService.getAllMarketData();
       const symbols = ["BTCUSDT", "ETHUSDT", "AAPL", "TSLA", "EURUSD"];
@@ -62,16 +68,22 @@ export const Hero: React.FC<{ setActiveTab: (tab: string) => void }> = ({
       );
     };
     updateTicker();
-    const interval = setInterval(updateTicker, 3000);
+    const interval = setInterval(updateTicker, updateInterval);
     return () => clearInterval(interval);
   }, []);
 
-  // Ticker animation
+  // Ticker animation - slower on mobile
   const [tickerOffset, setTickerOffset] = useState(0);
   useEffect(() => {
+    const isMobileDevice =
+      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+        navigator.userAgent
+      ) || window.innerWidth <= 768;
+    const animationSpeed = isMobileDevice ? 100 : 30; // Slower animation on mobile
+
     const interval = setInterval(() => {
       setTickerOffset((o) => (o + 1) % (tickerData.length * 200));
-    }, 30);
+    }, animationSpeed);
     return () => clearInterval(interval);
   }, []);
 

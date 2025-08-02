@@ -33,6 +33,56 @@ html {
   }
 }
 
+/* Mobile performance optimizations */
+@media (max-width: 768px) {
+  /* Reduce animations on mobile */
+  * {
+    animation-duration: 0.3s !important;
+    transition-duration: 0.2s !important;
+  }
+
+  /* Disable hover effects on mobile */
+  .hover\\:scale-105:hover {
+    transform: none !important;
+  }
+
+  .hover\\:shadow-2xl:hover {
+    box-shadow: inherit !important;
+  }
+
+  /* Reduce blur effects on mobile */
+  .blur-2xl {
+    filter: blur(8px) !important;
+  }
+
+  .blur-3xl {
+    filter: blur(12px) !important;
+  }
+
+  /* Optimize for mobile rendering */
+  .animate-pulse {
+    animation: none !important;
+  }
+
+  /* Reduce complex gradients on mobile */
+  .bg-gradient-to-b {
+    background: linear-gradient(
+      to bottom,
+      rgba(30, 58, 138, 0.6),
+      #0f172a
+    ) !important;
+  }
+
+  .bg-gradient-to-br {
+    background: linear-gradient(
+      to bottom right,
+      #111827,
+      #0f172a,
+      #1e3a8a
+    ) !important;
+  }
+}
+
 /* Glow Effects */
 .glow-blue {
   box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
