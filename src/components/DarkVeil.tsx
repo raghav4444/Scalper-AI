@@ -2,6 +2,15 @@ import { useRef, useEffect } from "react";
 import { Renderer, Program, Mesh, Triangle, Vec2 } from "ogl";
 import "./DarkVeil.css";
 
+// Mobile detection
+const isMobile = () => {
+  return (
+    /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+      navigator.userAgent
+    ) || window.innerWidth <= 768
+  );
+};
+
 const vertex = `
 attribute vec2 position;
 void main(){gl_Position=vec4(position,0.0,1.0);}
@@ -84,11 +93,18 @@ export default function DarkVeil({
   resolutionScale = 1,
 }) {
   const ref = useRef(null);
+
   useEffect(() => {
     const canvas = ref.current as HTMLCanvasElement | null;
     if (!canvas) return;
     const parent = canvas.parentElement as HTMLElement | null;
     if (!parent) return;
+
+    // Skip WebGL rendering on mobile for better performance
+    if (isMobile()) {
+      canvas.style.display = "none";
+      return;
+    }
 
     const renderer = new Renderer({
       dpr: Math.min(window.devicePixelRatio, 2),
